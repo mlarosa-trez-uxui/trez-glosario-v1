@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glosario de Términos — TREZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --blue-mid: #DBEAFE;
+    --blue-dark: #1D4ED8;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6B7280;
+    --gray-400: #9CA3AF;
+    --gray-300: #D1D5DB;
+    --gray-100: #F3F4F6;
+    --gray-50: #F9FAFB;
+    --white: #FFFFFF;
+    --nav-h: 64px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;color:var(--gray-900);background:var(--white);font-size:15px;line-height:1.6}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;width:100%;background:#0B1F4D;border-bottom:1px solid rgba(255,255,255,0.12);height:var(--nav-h);box-shadow:0 8px 24px rgba(11,31,77,0.12)}
+  .nav-inner{width:100%;max-width:1440px;height:100%;margin:0 auto;display:grid;grid-template-columns:minmax(170px,1fr) auto minmax(280px,1fr);align-items:center;padding:0 40px;gap:28px}
+  .nav-logo{display:flex;align-items:center}
+  .nav-logo img{height:38px;display:block;filter:brightness(0) invert(1)}
+  .nav-links{display:flex;gap:10px;list-style:none;justify-content:center}
+  .nav-links a{font-size:14px;color:rgba(255,255,255,0.72);text-decoration:none;font-weight:500;transition:all 0.15s;padding:8px 12px;border-radius:7px}
+  .nav-links a:hover{color:var(--white);background:rgba(255,255,255,0.08)}
+  .nav-links a.active{color:var(--white);font-weight:600;background:rgba(255,255,255,0.14)}
+  .nav-right{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+
+  /* GLOBAL LANG TOGGLE */
+  .global-lang{display:flex;align-items:center;border:1px solid rgba(255,255,255,0.24);border-radius:7px;overflow:hidden;font-size:12px;font-weight:600;background:rgba(255,255,255,0.08)}
+  .global-lang button{padding:5px 11px;border:none;background:transparent;cursor:pointer;color:rgba(255,255,255,0.72);font-size:12px;font-weight:600;font-family:'Inter',sans-serif;transition:all 0.15s}
+  .global-lang button.on{background:var(--white);color:#0B1F4D}
+  .global-lang button:not(.on):hover{background:rgba(255,255,255,0.12);color:var(--white)}
+
+  /* LOGIN BUTTON */
+  .login-btn{font-size:13px;font-weight:600;padding:8px 16px;background:var(--white);color:#0B1F4D;border:1px solid var(--white);border-radius:7px;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .login-btn:hover{background:#EAF1FF;color:#0B1F4D}
+  .login-btn.logged-in{display:none}
+  .nav-card-btn{display:none;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:8px 13px;background:#3B82F6;color:var(--white);border:1px solid rgba(255,255,255,0.16);border-radius:7px;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;white-space:nowrap}
+  .nav-card-btn.show{display:flex}
+  .nav-card-btn:hover{background:#2563EB}
+  .user-session{display:none;align-items:center;color:var(--white)}
+  .user-session.show{display:flex}
+  .user-account{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font-family:'Inter',sans-serif;cursor:pointer;transition:all 0.15s}
+  .user-account:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.16)}
+  .user-avatar{width:30px;height:30px;border-radius:7px;background:var(--white);color:#0B1F4D;display:flex;align-items:center;justify-content:center}
+  .user-avatar svg{width:16px;height:16px}
+  .user-meta{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+  .user-label{font-size:10px;color:rgba(255,255,255,0.58);font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+  .user-name{font-size:13px;color:var(--white);font-weight:600;white-space:nowrap}
+
+  /* MODAL OVERLAY */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:999;align-items:center;justify-content:center}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--white);border-radius:14px;padding:32px;width:360px;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+  .modal h3{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:700;color:var(--gray-900);margin-bottom:6px}
+  .modal p{font-size:13px;color:var(--gray-500);margin-bottom:24px}
+  .modal-field{margin-bottom:14px}
+  .modal-field label{display:block;font-size:12px;font-weight:500;color:var(--gray-700);margin-bottom:5px}
+  .modal-field input{width:100%;padding:10px 13px;border:1px solid var(--gray-300);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;color:var(--gray-900);outline:none;transition:border-color 0.15s}
+  .modal-field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+  .modal-err{font-size:12px;color:#DC2626;margin-top:-8px;margin-bottom:10px;display:none}
+  .modal-err.show{display:block}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+  .btn-cancel{padding:8px 16px;border:1px solid var(--gray-300);border-radius:7px;background:transparent;color:var(--gray-500);font-size:13px;font-family:'Inter',sans-serif;cursor:pointer}
+  .btn-cancel:hover{background:var(--gray-50)}
+  .btn-submit{padding:8px 18px;border:none;border-radius:7px;background:var(--blue);color:var(--white);font-size:13px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:background 0.15s}
+  .btn-submit:hover{background:var(--blue-dark)}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;width:100%;background:linear-gradient(135deg,#14388E 0%,#1F4FC2 58%,#2F6CEB 100%);padding:0;color:var(--white)}
+  .hero::before,.hero::after{display:none}
+  .hero-inner{position:relative;z-index:1;width:100%;max-width:1440px;min-height:560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,0.48fr) minmax(520px,0.52fr);gap:20px;align-items:stretch}
+  .hero-copy{align-self:center;text-align:left;max-width:620px;margin-left:110px;display:flex;flex-direction:column;justify-content:center}
+  .hero-eyebrow{display:inline-block;align-self:flex-start;width:auto;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:rgba(0,0,0,0.38);border:1px solid rgba(255,255,255,0.12);padding:8px 12px;border-radius:999px;margin-bottom:22px;color:rgba(255,255,255,0.92);box-shadow:0 12px 24px rgba(5,16,45,0.22)}
+  .hero h1{font-family:'Bricolage Grotesque',sans-serif;font-size:72px;font-weight:800;line-height:0.98;margin-bottom:18px;color:var(--white);max-width:900px;text-transform:uppercase}
+  .hero h1 span{display:inline;color:#8CB9FF;font-size:0.86em;white-space:nowrap}
+  .hero-sub{font-size:16px;font-weight:400;color:rgba(255,255,255,0.82);max-width:520px;margin:0 0 30px;line-height:1.6}
+  .hero-search{max-width:430px;margin:0;position:relative}
+  .hero-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+  .hero-search input{width:100%;padding:14px 18px 14px 44px;font-size:15px;font-family:'Inter',sans-serif;border:none;border-radius:10px;outline:none;color:var(--gray-900);background:var(--white);box-shadow:0 4px 24px rgba(0,0,0,0.15)}
+  .hero-search input::placeholder{color:var(--gray-400)}
+  .hero-visual{position:relative;align-self:stretch;min-height:430px;display:flex;align-items:flex-end;justify-content:flex-end}
+  .hero-visual::before{display:none}
+  .hero-visual img{position:absolute;right:-24px;bottom:0;z-index:1;width:120%;max-width:760px;aspect-ratio:4/3;object-fit:contain;border-radius:8px;filter:drop-shadow(0 30px 48px rgba(4,18,58,0.38))}
+  .hero-note{position:absolute;z-index:2;left:18px;top:92px;background:#202318;color:var(--white);border-radius:8px;padding:14px 18px;box-shadow:0 16px 34px rgba(4,18,58,0.32);font-size:13px;font-weight:700;line-height:1.15;max-width:180px}
+  .hero-note span{display:block;color:#9CC4FF;font-size:12px}
+
+  /* STATS */
+  .stats-row{background:var(--gray-50);border-bottom:1px solid var(--gray-300);display:flex;justify-content:center;flex-wrap:wrap}
+  .stat{padding:20px 40px;text-align:center;border-right:1px solid var(--gray-300)}
+  .stat:last-child{border-right:none}
+  .stat-num{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;color:var(--blue)}
+  .stat-label{font-size:12px;color:var(--gray-500);margin-top:2px}
+
+  /* MAIN */
+  .main{max-width:920px;margin:0 auto;padding:48px 24px 80px}
+
+  /* CAT GRID */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:40px}
+  .cat-card{background:var(--white);border:1.5px solid var(--gray-300);border-radius:12px;padding:14px 12px;text-align:center;cursor:pointer;transition:all 0.18s}
+  .cat-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(37,99,235,0.08)}
+  .cat-card.active{border-color:var(--blue);background:var(--blue-light)}
+  .cat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:17px}
+  .cat-name{font-size:12px;font-weight:600;color:var(--gray-700);margin-bottom:2px}
+  .cat-count{font-size:11px;color:var(--gray-500)}
+  .cat-card.active .cat-name{color:var(--blue-dark)}
+
+  /* SECTION HEAD */
+  .section-head{display:flex;align-items:center;gap:10px;margin:36px 0 14px}
+  .section-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .section-title{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;color:var(--gray-900)}
+  .section-line{flex:1;height:1px;background:var(--gray-300)}
+
+  /* TERM CARD */
+  .term-card{background:var(--white);border:1px solid var(--gray-300);border-radius:10px;padding:14px 16px;margin-bottom:7px;transition:box-shadow 0.15s,border-color 0.15s}
+  .term-card:hover{border-color:#93C5FD;box-shadow:0 2px 10px rgba(37,99,235,0.07)}
+  .term-card.editing{border-color:var(--blue);background:var(--blue-light)}
+
+  /* Card top */
+  .card-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .card-top-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+
+  /* LANG SWITCH */
+  .lang-switch{display:flex;align-items:center;border:1px solid var(--gray-300);border-radius:6px;overflow:hidden}
+  .lang-switch button{padding:3px 9px;border:none;background:transparent;cursor:pointer;font-size:11px;font-weight:600;font-family:'Inter',sans-serif;color:var(--gray-500);transition:all 0.12s;line-height:1.4}
+  .lang-switch button.on{background:var(--blue);color:var(--white)}
+  .lang-switch button:not(.on):hover{background:var(--gray-100)}
+
+  /* CONTENT */
+  .term-name{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;color:var(--gray-900);margin-bottom:3px;outline:none;border-radius:4px;padding:1px 3px;margin-left:-3px}
+  .term-def{font-size:13px;color:var(--gray-700);line-height:1.55;outline:none;border-radius:4px;padding:1px 3px;margin-left:-3px}
+  .term-note{font-size:12px;color:var(--gray-500);font-style:italic;margin-top:4px;outline:none;border-radius:4px;padding:1px 3px;margin-left:-3px;line-height:1.5}
+  [contenteditable="true"]{background:rgba(37,99,235,0.05);box-shadow:0 0 0 1.5px rgba(37,99,235,0.3);cursor:text}
+
+  /* EDIT ADD TOOLBAR - only visible when logged in */
+  .edit-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--gray-300);background:var(--white);color:var(--gray-500);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0}
+  .edit-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+  .edit-btn.active{border-color:var(--blue);color:var(--blue);background:var(--blue-mid)}
+  .locked{display:none}
+  .logged-in-only{display:none}
+
+  /* SUBTITLES / RICH CONTENT in cards */
+  .term-subtitle{font-size:13px;font-weight:600;color:var(--gray-900);margin-top:10px;margin-bottom:2px;border-left:3px solid var(--blue);padding-left:8px;outline:none;border-radius:0 4px 4px 0}
+  .term-subtitle[contenteditable="true"]{background:rgba(37,99,235,0.05);box-shadow:0 0 0 1.5px rgba(37,99,235,0.3)}
+  .term-extra{font-size:13px;color:var(--gray-700);line-height:1.55;outline:none;border-radius:4px;padding:1px 3px;margin-left:-3px}
+  .term-extra[contenteditable="true"]{background:rgba(37,99,235,0.05);box-shadow:0 0 0 1.5px rgba(37,99,235,0.3)}
+
+  /* ADD FIELD CONTROLS */
+  .add-field-bar{display:none;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .term-card.editing .add-field-bar{display:flex}
+  .add-field-btn{font-size:11px;font-weight:500;padding:4px 10px;border:1px dashed var(--blue);border-radius:6px;background:transparent;color:var(--blue);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s}
+  .add-field-btn:hover{background:var(--blue-light)}
+
+  /* ADD CARD BUTTON */
+  .add-card-wrap{margin-top:24px;display:none}
+  .add-card-wrap.show{display:block}
+  .add-card-btn{width:100%;padding:14px;border:2px dashed var(--gray-300);border-radius:10px;background:transparent;color:var(--gray-500);font-size:14px;font-family:'Inter',sans-serif;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+  .add-card-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+
+  /* ADD NEW CARD MODAL */
+  .new-card-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:999;align-items:center;justify-content:center}
+  .new-card-modal.open{display:flex}
+  .new-card-inner{background:var(--white);border-radius:14px;padding:28px;width:440px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+  .new-card-inner h3{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;color:var(--gray-900);margin-bottom:4px}
+  .new-card-inner p{font-size:13px;color:var(--gray-500);margin-bottom:20px}
+  .nc-field{margin-bottom:14px}
+  .nc-field label{display:block;font-size:12px;font-weight:500;color:var(--gray-700);margin-bottom:5px}
+  .nc-field input, .nc-field select, .nc-field textarea{width:100%;padding:9px 12px;border:1px solid var(--gray-300);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;color:var(--gray-900);outline:none;transition:border-color 0.15s}
+  .nc-field textarea{resize:vertical;min-height:72px}
+  .nc-field input:focus, .nc-field select:focus, .nc-field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+  .nc-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+
+  /* BADGE */
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px}
+  .badge-dot{width:6px;height:6px;border-radius:50%}
+  .b-player{background:#ECFDF5;color:#065F46}
+  .b-player .badge-dot{background:#059669}
+  .b-operator{background:#EFF6FF;color:#1E40AF}
+  .b-operator .badge-dot{background:#3B82F6}
+  .b-client{background:#FFFBEB;color:#92400E}
+  .b-client .badge-dot{background:#D97706}
+  .b-access{background:#F5F3FF;color:#4C1D95}
+  .b-access .badge-dot{background:#7C3AED}
+  .b-system{background:#FFF1F2;color:#9F1239}
+  .b-system .badge-dot{background:#E11D48}
+  .new-tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#FEF3C7;color:#92400E;letter-spacing:0.04em}
+
+  /* INFO BAR */
+  .info-bar{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px;color:#1E40AF;margin-bottom:32px;flex-wrap:wrap}
+
+  /* META */
+  .meta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .count-label{font-size:13px;color:var(--gray-500)}
+
+  /* EMPTY */
+  .empty{text-align:center;padding:3rem 0;color:var(--gray-500);font-size:14px}
+
+  /* FOOTER */
+  footer{background:var(--gray-900);color:rgba(255,255,255,0.5);padding:28px 40px;font-size:13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .footer-logo{height:22px;opacity:0.85}
+
+  @media(max-width:600px){
+    .nav-inner{grid-template-columns:auto 1fr;gap:12px;padding:0 16px}
+    .nav-logo img{height:34px}
+    .nav-links{display:none}
+    .nav-right{gap:8px}
+    .nav-card-btn span{display:none}
+    .user-meta{display:none}
+    .hero{padding:0}
+    .hero-inner{grid-template-columns:1fr;gap:28px;min-height:auto;padding-top:48px}
+    .hero-copy{text-align:left;margin-left:20px;margin-right:20px}
+    .hero h1{font-size:38px}
+    .hero-visual{min-height:260px;justify-content:flex-end}
+    .hero-visual img{max-width:378px;right:-18px;bottom:0}
+    .hero-note{left:12px;top:36px}
+    .stat{flex:1;min-width:100px;padding:16px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <h3>Acceso interno</h3>
+    <p>Ingresa con tu cuenta TREZ para habilitar la edición.</p>
+    <div class="modal-field">
+      <label>Correo</label>
+      <input type="email" id="loginEmail" placeholder="correo@trez.pe">
+    </div>
+    <div class="modal-field">
+      <label>Contraseña</label>
+      <input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="modal-err" id="loginErr">Credenciales incorrectas. Intenta nuevamente.</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeLogin()">Cancelar</button>
+      <button class="btn-submit" onclick="doLogin()">Ingresar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal">
+    <h3>Cerrar sesión</h3>
+    <p>Vas a salir de tu sesión interna. La edición y la generación de cards quedarán bloqueadas.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeLogoutModal()">Cancelar</button>
+      <button class="btn-submit" onclick="confirmLogout()">Cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW CARD MODAL -->
+<div class="new-card-modal" id="newCardModal">
+  <div class="new-card-inner">
+    <h3>Agregar término</h3>
+    <p>Completa los campos para el nuevo término del glosario.</p>
+    <div class="nc-field">
+      <label>Categoría</label>
+      <select id="nc-cat">
+        <option value="Jugador">Jugador</option>
+        <option value="Operador">Operador</option>
+        <option value="Cliente">Cliente</option>
+        <option value="Accesos">Accesos</option>
+        <option value="Sistema">Sistema</option>
+      </select>
+    </div>
+    <div class="nc-field">
+      <label>Nombre (ES)</label>
+      <input type="text" id="nc-name-es" placeholder="Nombre en español">
+    </div>
+    <div class="nc-field">
+      <label>Definición (ES)</label>
+      <textarea id="nc-def-es" placeholder="Definición en español"></textarea>
+    </div>
+    <div class="nc-field">
+      <label>Nota / contexto (ES) — opcional</label>
+      <input type="text" id="nc-note-es" placeholder="Contexto adicional">
+    </div>
+    <div class="nc-field">
+      <label>Nombre (EN)</label>
+      <input type="text" id="nc-name-en" placeholder="Name in English">
+    </div>
+    <div class="nc-field">
+      <label>Definition (EN)</label>
+      <textarea id="nc-def-en" placeholder="Definition in English"></textarea>
+    </div>
+    <div class="nc-field">
+      <label>Note (EN) — optional</label>
+      <input type="text" id="nc-note-en" placeholder="Additional context">
+    </div>
+    <div class="nc-actions">
+      <button class="btn-cancel" onclick="closeNewCard()">Cancelar</button>
+      <button class="btn-submit" onclick="saveNewCard()">Agregar término</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+  <a class="nav-logo" href="#">
+    <img id="navLogo" src="data:image/png;base64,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" alt="TREZ">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#" class="active">Glosario</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="global-lang">
+      <button id="gES" class="on" onclick="setGlobalLang('es')">ES</button>
+      <button id="gEN" onclick="setGlobalLang('en')">EN</button>
+    </div>
+    <button class="login-btn" id="loginBtnEl" onclick="handleLoginBtn()">
+      <svg width="13" height="13" viewBox="0 0 15 15" fill="none"><path d="M7.5 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM2 13.5c0-2.485 2.462-4.5 5.5-4.5s5.5 2.015 5.5 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span id="loginBtnText">Iniciar sesión</span>
+    </button>
+    <button class="nav-card-btn" id="navCardBtn" onclick="openNewCard()">
+      <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><path d="M7.5 1v13M1 7.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Generar card</span>
+    </button>
+    <div class="user-session" id="userSession">
+      <button class="user-account" onclick="openLogoutModal()" title="Cerrar sesión">
+        <span class="user-avatar">
+          <svg viewBox="0 0 15 15" fill="none"><path d="M7.5 1.4a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5ZM2.2 13.4c.32-2.55 2.55-4.2 5.3-4.2s4.98 1.65 5.3 4.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+        </span>
+        <span class="user-meta">
+          <span class="user-label">Sesión activa</span>
+          <span class="user-name">mlarosa@trez.pe</span>
+        </span>
+      </button>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">Documentación interna</span>
+      <h1>GLOSARIO OPERATIVO <span>PARA EQUIPOS TREZ</span></h1>
+      <p class="hero-sub">Vocabulario por rol para leer tickets, reuniones y requerimientos sin perder contexto.</p>
+      <div class="hero-search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6.5 11a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm3.5-.9 2.8 2.8" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="search" placeholder="Buscar término o definición..." oninput="render()">
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-note"><span>Explora</span>términos por rol</div>
+      <img src="../../../iPhone 16.png" alt="Referencia visual TREZ">
+    </div>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-num" id="s-total">49</div><div class="stat-label">Términos totales</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Categorías</div></div>
+  <div class="stat"><div class="stat-num">2</div><div class="stat-label">Idiomas</div></div>
+  <div class="stat"><div class="stat-num" id="s-edit">—</div><div class="stat-label">Última edición</div></div>
+</div>
+
+<main class="main">
+  <div class="info-bar" id="infoBar">
+    <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><path d="M7.5 1a6.5 6.5 0 1 0 0 13A6.5 6.5 0 0 0 7.5 1Zm0 4.5a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5Zm0-2a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z" fill="#3B82F6"/></svg>
+    Usa el switch <strong>ES / EN</strong> en cada tarjeta para cambiar el idioma. El switch del nav cambia todas a la vez. <span id="editHint">Inicia sesión para habilitar la edición.</span>
+  </div>
+
+  <div class="cat-grid" id="cats"></div>
+  <div class="meta-row"><span class="count-label" id="count"></span></div>
+  <div id="list"></div>
+  <div class="add-card-wrap" id="addCardWrap">
+    <button class="add-card-btn" onclick="openNewCard()">
+      <svg width="16" height="16" viewBox="0 0 15 15" fill="none"><path d="M7.5 1v13M1 7.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Generar nueva card
+    </button>
+  </div>
+</main>
+
+<footer>
+  <img class="footer-logo" src="data:image/png;base64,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" alt="TREZ">
+  <span>Glosario de términos operativos · Referencia interna Lead UX/UI</span>
+  <span>TREZ · v4.0</span>
+</footer>
+
+<script>
+const VALID_EMAIL = 'mlarosa@trez.pe';
+const VALID_PASS  = 'C123@sac';
+let isLoggedIn = false;
+
+const CATS_META = {
+  "Jugador":  { icon:"🎮", color:"#059669", bg:"#ECFDF5", bk:"b-player" },
+  "Operador": { icon:"⚙️", color:"#3B82F6", bg:"#EFF6FF", bk:"b-operator" },
+  "Cliente":  { icon:"🏢", color:"#D97706", bg:"#FFFBEB", bk:"b-client" },
+  "Accesos":  { icon:"🔑", color:"#7C3AED", bg:"#F5F3FF", bk:"b-access" },
+  "Sistema":  { icon:"💾", color:"#E11D48", bg:"#FFF1F2", bk:"b-system" },
+};
+const SECTION_LABELS = {
+  "Jugador":"Jugador / Usuario final","Operador":"Operador",
+  "Cliente":"Cliente / Compañía","Accesos":"Niveles de acceso","Sistema":"Sistema"
+};
+
+const RAW = [
+  {id:1,c:"Jugador",es:{n:"Jugador / Player",d:"Usuario final que juega en las plataformas de casino. No interactúa directamente con el backend de TREZ.",x:"Muchos son adultos mayores que depositan entre $200 y $400 por sesión."},en:{n:"Player",d:"End user who plays on casino platforms. Does not interact directly with TREZ's backend.",x:"Many are older adults who deposit between $200 and $400 per session."}},
+  {id:2,c:"Jugador",es:{n:"Créditos de juego",d:"Equivalente virtual al dinero dentro de una plataforma de juego. No son dinero real hasta que el jugador solicita un retiro.",x:"Similar a las gemas en videojuegos: se compran con dinero real y pueden retirarse."},en:{n:"Game credits",d:"Virtual equivalent of money inside a game platform. Not real money until the player requests a withdrawal.",x:"Similar to gems in video games: purchased with real money and can be cashed out."}},
+  {id:3,c:"Jugador",es:{n:"Balance",d:"Cantidad de créditos disponibles en la cuenta del jugador en un juego específico.",x:"No siempre se actualiza en tiempo real; puede requerir Refresh Balance manual."},en:{n:"Balance",d:"Amount of credits available in the player's account for a specific game.",x:"Does not always update in real time; may require a manual Refresh Balance."}},
+  {id:4,c:"Jugador",es:{n:"Balance general",d:"Créditos totales del jugador en el sistema de TREZ, antes de asignarse a un juego. Al agregar créditos a un juego, se descuentan de aquí.",x:"Al retirar créditos de un juego, regresan al balance general."},en:{n:"General balance",d:"Total credits in the TREZ system before being assigned to a specific game. Adding credits to a game deducts them from here.",x:"Withdrawing credits from a game returns them to the general balance."}},
+  {id:5,c:"Jugador",es:{n:"Contraseña temporal",d:"Contraseña simple asignada por el operador al crear una cuenta. El jugador debe cambiarla al ingresar al juego por primera vez.",x:"Se usa simple porque muchos usuarios mayores tienen dificultad para copiar contraseñas complejas."},en:{n:"Temporary password",d:"Simple password assigned by the operator when creating an account. The player must change it on first login.",x:"Kept simple because many older users struggle to copy complex passwords."}},
+  {id:6,c:"Jugador",es:{n:"Cuenta por juego",d:"Cada plataforma requiere credenciales independientes. No hay inicio de sesión unificado entre juegos.",x:"A diferencia de Betsson o Apuesta Total, los juegos no comparten credenciales entre sí."},en:{n:"Per-game account",d:"Each platform requires independent credentials. There is no unified login across games.",x:"Unlike Betsson or similar platforms, games do not share credentials."}},
+  {id:7,c:"Jugador",es:{n:"Purchase / Compra",d:"Depósito de dinero real para convertirlo en créditos de juego.",x:"La orden solo se registra cuando el pago es confirmado (sistema de lista fantasma)."},en:{n:"Purchase",d:"Deposit of real money to convert into game credits.",x:"The order is only registered once payment is confirmed (ghost list system)."}},
+  {id:8,c:"Jugador",es:{n:"Cashout / Retiro",d:"Proceso por el que el jugador convierte sus créditos en dinero real para retirarlo.",x:"Siempre requiere revisión manual del equipo de operaciones."},en:{n:"Cashout / Withdrawal",d:"Process by which the player converts credits into real money for withdrawal.",x:"Always requires manual review by the operations team."}},
+  {id:40,c:"Jugador",isNew:true,es:{n:"Flujo del jugador",d:"Secuencia de pasos que sigue el jugador: registro → compra de créditos → selección de juego → juego → retiro de créditos.",x:"Cada paso puede requerir credenciales o acciones independientes por plataforma."},en:{n:"Player flow",d:"Sequence of steps a player follows: registration → credit purchase → game selection → gameplay → credit withdrawal.",x:"Each step may require independent credentials or actions per platform."}},
+  {id:9,c:"Operador",es:{n:"Operador",d:"Miembro del equipo que gestiona las operaciones del sistema: crear cuentas, agregar/retirar créditos, refrescar balance y resetear contraseñas.",x:"Trabajan 24/7, a diferencia del equipo de IT."},en:{n:"Operator",d:"Team member who manages system operations: creating accounts, adding/withdrawing credits, refreshing balance, and resetting passwords.",x:"They work 24/7, unlike the IT team."}},
+  {id:10,c:"Operador",es:{n:"Supervisor",d:"Operador de nivel superior con acceso a cashouts, transferencias y acciones más sensibles.",x:"Es quien canaliza tickets y reportes hacia otras áreas."},en:{n:"Supervisor",d:"Higher-level operator with access to cashouts, transfers, and more sensitive actions.",x:"They channel tickets and reports to other areas."}},
+  {id:11,c:"Operador",es:{n:"Add Credits / Agregar créditos",d:"Operación que transfiere créditos del balance general hacia un juego específico. Afecta el balance.",x:"Puede hacerlo el bot o el operador manualmente cuando el bot falla."},en:{n:"Add Credits",d:"Operation that transfers credits from the general balance to a specific game. Affects the balance.",x:"Can be done by the bot or manually by the operator when the bot fails."}},
+  {id:12,c:"Operador",es:{n:"Withdraw Credits / Retirar créditos",d:"Operación que extrae créditos de un juego y los devuelve al balance general. Afecta el balance.",x:"Siempre verificar el balance correcto antes de ejecutar."},en:{n:"Withdraw Credits",d:"Operation that extracts credits from a game and returns them to the general balance.",x:"Always verify the correct balance before executing."}},
+  {id:13,c:"Operador",es:{n:"Refresh Balance",d:"Sincroniza y actualiza el balance visible del jugador en un juego. No agrega ni quita créditos.",x:"Si el balance es 0, el operador borra y reescribe el valor (o pone un espacio) para forzar la ejecución."},en:{n:"Refresh Balance",d:"Synchronizes and updates the visible balance of a player in a game. Does not add or remove credits.",x:"If balance is 0, the operator clears and rewrites the value (or adds a space) to force the update."}},
+  {id:14,c:"Operador",es:{n:"Reset Password",d:"Reinicia la contraseña de la cuenta de un jugador en un juego. No afecta los créditos.",x:"Es un Request, no un movimiento."},en:{n:"Reset Password",d:"Resets a player's account password in a game. Does not affect credits.",x:"It is a Request, not a movement."}},
+  {id:15,c:"Operador",es:{n:"Movimiento",d:"Operación que sí afecta los créditos de juego. Incluye Add Credits y Withdraw Credits.",x:"Tiene trazabilidad completa en el sistema (historial visible)."},en:{n:"Movement",d:"Operation that affects game credits. Includes Add Credits and Withdraw Credits.",x:"Has full traceability in the system (visible history)."}},
+  {id:16,c:"Operador",es:{n:"Request / Solicitud operativa",d:"Operación que no afecta créditos: crear cuenta, refrescar balance, resetear contraseña.",x:"La trazabilidad de requests está en desarrollo."},en:{n:"Request",d:"Operation that does not affect credits: create account, refresh balance, reset password.",x:"Request traceability is currently in development."}},
+  {id:17,c:"Operador",es:{n:"Bot",d:"Programa automatizado que realiza operaciones sin intervención humana.",x:"Muy sensible a cambios en la interfaz del juego: si la estructura visual cambia, el bot puede fallar."},en:{n:"Bot",d:"Automated program that performs operations without human intervention.",x:"Very sensitive to changes in the game interface: if the visual structure changes, the bot may fail."}},
+  {id:18,c:"Operador",es:{n:"Operación manual",d:"Intervención del operador cuando el bot falla o cuando el juego no tiene bot asignado.",x:"El operador entra al backoffice del juego, busca la cuenta y ejecuta la acción directamente."},en:{n:"Manual operation",d:"Operator intervention when the bot fails or the game has no assigned bot.",x:"The operator enters the game backoffice, finds the account, and executes the action directly."}},
+  {id:19,c:"Operador",es:{n:"Ticket",d:"Solicitud registrada en Dragon con prioridad y área asignada.",x:"Puede venir de operaciones, de compañías clientes o del equipo interno."},en:{n:"Ticket",d:"Request logged in Dragon with assigned priority and area.",x:"Can come from operations, client companies, or the internal team."}},
+  {id:41,c:"Operador",isNew:true,es:{n:"Estados visuales",d:"Indicadores visuales en el dashboard del operador que comunican el estado de una operación o compañía.",x:"Uno de los principales problemas actuales: estados similares generan confusión y errores operativos."},en:{n:"Visual states",d:"Visual indicators on the operator dashboard that communicate the status of an operation or company.",x:"One of the main current problems: similar-looking states cause confusion and operational errors."}},
+  {id:42,c:"Operador",isNew:true,es:{n:"Etiquetas internas",d:"Textos y labels que los operadores ven en el backoffice de cada juego. Pueden diferir del nombre que ve el jugador o del nombre en la API.",x:"Unificar estas etiquetas es una de las mejoras UX prioritarias del primer mes."},en:{n:"Internal labels",d:"Texts and labels that operators see in each game's backoffice. May differ from what the player sees or the API name.",x:"Unifying these labels is one of the priority UX improvements for the first month."}},
+  {id:20,c:"Cliente",es:{n:"Compañía / Cliente",d:"Empresa que compra el software de TREZ para operar su propio casino. TREZ habilita el casino, no lo opera.",x:"Actualmente hay más de 55 páginas activas de aprox. 40 clientes."},en:{n:"Company / Client",d:"Business that purchases TREZ software to run its own casino. TREZ enables the casino; it does not operate it.",x:"Currently over 55 active pages from approximately 40 clients."}},
+  {id:21,c:"Cliente",es:{n:"Grupo Weissgarn",d:"Grupo de ~25 compañías que comparten accesos en TREZ. Es el cliente más grande actualmente.",x:"TREZ carga créditos una vez al día y Weissgarn los distribuye internamente."},en:{n:"Weissgarn Group",d:"Group of ~25 companies sharing access within TREZ. Currently the largest client.",x:"TREZ loads credits once a day and Weissgarn distributes them internally."}},
+  {id:22,c:"Cliente",es:{n:"Agente",d:"Persona reclutada por una compañía para captar jugadores. Recibe comisión por cada jugador activo.",x:"Tiene acceso al panel 'Agent', separado del panel de operadores."},en:{n:"Agent",d:"Person recruited by a company to attract players. Receives a commission for each active player.",x:"Has access to the 'Agent' panel, separate from the operators' panel."}},
+  {id:23,c:"Cliente",es:{n:"Account Manager / CAM",d:"Rol interno de TREZ que gestiona la relación con las compañías clientes. Punto de contacto principal.",x:"Las compañías se comunican con los CAMs o con supervisores según el tipo de necesidad."},en:{n:"Account Manager / CAM",d:"TREZ's internal role managing the relationship with client companies. Main point of contact.",x:"Companies communicate with CAMs or supervisors depending on the type of need."}},
+  {id:43,c:"Cliente",isNew:true,es:{n:"Diferenciación visual",d:"Objetivo de negocio de que cada casino cliente tenga una identidad visual distinta, en lugar de compartir la misma plantilla.",x:"Actualmente todas las páginas tienen la misma estructura. Crear 3–4 plantillas visuales es la prioridad UX principal."},en:{n:"Visual differentiation",d:"Business goal of giving each client casino a distinct visual identity, rather than sharing the same template.",x:"Currently all pages share the same structure. Creating 3–4 visual templates is the main UX priority."}},
+  {id:24,c:"Accesos",es:{n:"Company",d:"Nivel de acceso básico: el cliente solo ve y gestiona su propio casino. Sin acceso a otras compañías.",x:"Es el acceso que se entrega a las compañías que contratan el servicio."},en:{n:"Company",d:"Basic access level: the client can only view and manage their own casino.",x:"This is the access given to companies that subscribe to the service."}},
+  {id:25,c:"Accesos",es:{n:"Agent",d:"Acceso para reclutadores de jugadores. Panel limitado, sin acceso a operaciones del sistema.",x:""},en:{n:"Agent",d:"Access level for player recruiters. Limited panel with no access to system operations.",x:""}},
+  {id:26,c:"Accesos",es:{n:"Operator",d:"Acceso para el equipo de operaciones de TREZ. Gestiona operaciones de múltiples compañías.",x:""},en:{n:"Operator",d:"Access level for TREZ's operations team. Manages operations across multiple companies.",x:""}},
+  {id:27,c:"Accesos",es:{n:"Multi-company Admin",d:"Permite visualizar y operar varias compañías simultáneamente. Tiene restricciones en configuraciones sensibles.",x:"Es el nivel más común entre los operadores."},en:{n:"Multi-company Admin",d:"Allows viewing and operating multiple companies simultaneously. Has restrictions on sensitive configurations.",x:"Most common level among operators."}},
+  {id:28,c:"Accesos",es:{n:"Super Operator",d:"Superior al multi-company admin. Accede a configuraciones avanzadas, APIs y eliminación de datos.",x:"Solo manejan este nivel supervisores senior y el equipo de IT."},en:{n:"Super Operator",d:"Above multi-company admin. Has access to advanced configurations, APIs, and data deletion.",x:"Only senior supervisors and the IT team operate at this level."}},
+  {id:29,c:"Accesos",es:{n:"Root",d:"Acceso total al sistema. Puede eliminar juegos o compañías. Nivel máximo de privilegios.",x:"Solo lo manejan los CAMs y Robert (jefe de IT). Un error puede afectar a todos los clientes activos."},en:{n:"Root",d:"Full system access. Can delete games or companies. Maximum privilege level.",x:"Only CAMs and Robert (IT head) operate at this level. A mistake can affect all active clients."}},
+  {id:30,c:"Sistema",es:{n:"Juego / Game",d:"Plataforma de casino individual con su propio backoffice. TREZ gestiona más de 70 juegos.",x:"Los operadores los llaman 'juegos' aunque son plataformas web o apps independientes."},en:{n:"Game",d:"Individual casino platform with its own backoffice. TREZ manages over 70 games.",x:"Operators call them 'games' even though they are independent web platforms or apps."}},
+  {id:31,c:"Sistema",es:{n:"Familia de juegos",d:"Agrupación de juegos que comparten la misma estructura de backend y esquema de operación. Hay 7 familias.",x:"Para el operador, los juegos de la misma familia se operan de forma casi idéntica."},en:{n:"Game family",d:"Grouping of games that share the same backend structure and operation scheme. There are 7 families.",x:"For the operator, games in the same family are operated in nearly the same way."}},
+  {id:32,c:"Sistema",es:{n:"Backoffice del juego",d:"Panel de administración de cada juego donde el operador ejecuta acciones sobre las cuentas de los jugadores.",x:"No confundir con el backend de TREZ (Dragon). Cada juego tiene el suyo propio."},en:{n:"Game backoffice",d:"Administration panel for each game where the operator executes actions on player accounts.",x:"Do not confuse with TREZ's backend (Dragon). Each game has its own backoffice."}},
+  {id:33,c:"Sistema",es:{n:"Dragon",d:"Sistema interno de TREZ para gestión de tickets, proyectos y solicitudes. Canal oficial de comunicación entre áreas.",x:"Aquí se registran, priorizan y asignan todos los pedidos."},en:{n:"Dragon",d:"TREZ's internal system for managing tickets, projects, and requests. The official communication channel between areas.",x:"All requests are logged, prioritized, and assigned here."}},
+  {id:34,c:"Sistema",es:{n:"Dovera",d:"Sistema de pagos y proveedores financieros de TREZ. Gestiona pasarelas de pago y relación con proveedores externos.",x:"Maneja TioLock, ACH, Zelle, Kaya y Bitcoin."},en:{n:"Dovera",d:"TREZ's payment and financial provider system. Manages payment gateways and external provider relationships.",x:"Handles TioLock, ACH, Zelle, Kaya, and Bitcoin."}},
+  {id:35,c:"Sistema",es:{n:"Estados de operación",d:"Bot = proceso automático. Pending = espera revisión manual. Accepted = completada. Cancelled = rechazada.",x:"Si una operación se queda en Bot más de 30 segundos, trátala como Pending."},en:{n:"Operation states",d:"Bot = automatic process. Pending = awaiting manual review. Accepted = completed. Cancelled = rejected.",x:"If an operation stays in Bot for more than 30 seconds, treat it as Pending."}},
+  {id:36,c:"Sistema",es:{n:"Processing",d:"Estado que indica que un operador está revisando o ejecutando una operación en ese momento.",x:"Señal visual para que otros operadores no la dupliquen."},en:{n:"Processing",d:"Status indicating that an operator is currently reviewing or executing an operation.",x:"Visual signal so other operators do not duplicate the action."}},
+  {id:37,c:"Sistema",es:{n:"Log / Trazabilidad",d:"Registro de qué acción hizo cada usuario, cuándo y dónde. Existe para movimientos y transacciones.",x:"El log de acciones de configuración está en desarrollo."},en:{n:"Log / Traceability",d:"Record of which action each user performed, when, and where. Exists for movements and transactions.",x:"The configuration action log is currently in development."}},
+  {id:38,c:"Sistema",es:{n:"Kaya",d:"Método de pago popular en EE.UU. Equivalente al Yape peruano a escala nacional.",x:"Funciona con número de teléfono o username."},en:{n:"Kaya",d:"Popular payment method in the US. Equivalent to Peru's Yape at a national scale.",x:"Works with phone number or username."}},
+  {id:39,c:"Sistema",es:{n:"TioLock / ACH",d:"Proveedor de pagos principal. TioLock = banco interno en sistema cripto. ACH = transferencias bancarias tradicionales.",x:"Las transacciones internas de TioLock son casi instantáneas."},en:{n:"TioLock / ACH",d:"Main payment provider. TioLock = internal bank within a crypto system. ACH = traditional bank transfers.",x:"TioLock's internal transactions are nearly instantaneous."}},
+  {id:44,c:"Sistema",isNew:true,es:{n:"Frontend casino",d:"Capa visual que ven los jugadores finales en las plataformas de casino. Es diferente al backoffice que usan los operadores.",x:"Cualquier cambio visual en el frontend puede afectar el funcionamiento de los bots."},en:{n:"Casino frontend",d:"Visual layer seen by end players on casino platforms. Different from the backoffice used by operators.",x:"Any visual change to the frontend can affect how bots function."}},
+  {id:45,c:"Sistema",isNew:true,es:{n:"Sistema de créditos",d:"Capa intermedia del sistema TREZ que gestiona el movimiento de créditos entre el frontend casino, los juegos externos y el backend.",x:"No está integrado directamente con APIs en todos los casos; algunos balances deben refrescarse manualmente."},en:{n:"Credit system",d:"Intermediate layer of the TREZ system managing credit flow between the casino frontend, external games, and backend.",x:"Not directly integrated with APIs in all cases; some balances must be refreshed manually."}},
+  {id:46,c:"Sistema",isNew:true,es:{n:"Juegos externos",d:"Plataformas de casino de terceros que TREZ integra en su sistema. Tienen su propio backoffice y estructura de datos independiente.",x:"La integración no siempre es vía API; algunos juegos requieren operación manual por falta de automatización."},en:{n:"External games",d:"Third-party casino platforms integrated into the TREZ system. They have their own backoffice and independent data structure.",x:"Integration is not always via API; some games require manual operation due to lack of automation."}},
+  {id:47,c:"Sistema",isNew:true,es:{n:"Design System",d:"Sistema de componentes, tokens y guías de diseño que estandariza la interfaz de todos los productos de TREZ.",x:"Actualmente en construcción. Es una de las prioridades UX más importantes del equipo de diseño."},en:{n:"Design System",d:"System of components, tokens, and design guidelines that standardizes the interface across all TREZ products.",x:"Currently under construction. It is one of the most important UX priorities for the design team."}},
+  {id:48,c:"Sistema",isNew:true,es:{n:"Inconsistencia API/Frontend",d:"Problema donde el mismo juego aparece con nombre diferente en la API vs. lo que el operador ve en el backoffice.",x:"Ejemplo: 'Golden City' en la API vs. 'Golden Treasure' en el frontend. Genera confusión operativa."},en:{n:"API/Frontend inconsistency",d:"Issue where the same game appears with a different name in the API versus what the operator sees in the backoffice.",x:"Example: 'Golden City' in the API vs. 'Golden Treasure' in the frontend. Causes operational confusion."}},
+  {id:49,c:"Sistema",isNew:true,es:{n:"Selector de compañías",d:"Componente del dashboard de operadores que permite activar o desactivar la visibilidad de compañías.",x:"Cada switch tarda 4–15 segundos. Con 50 compañías puede tomar hasta 200 segundos. Se planea reemplazar por checklist con 'Select All / Clear All'."},en:{n:"Company selector",d:"Dashboard component allowing operators to activate or deactivate the visibility of companies.",x:"Each switch takes 4–15 seconds. With 50 companies, setup can take up to 200 seconds. A checklist with 'Select All / Clear All' is planned."}},
+];
+
+let DATA = RAW.map(t => ({...t}));
+let activeTab = "Todos";
+let globalLang = "es";
+let cardLang = {};
+let nextId = 100;
+
+// ── LOGIN ──────────────────────────────────────────────────────
+function handleLoginBtn() {
+  if(isLoggedIn) return;
+  document.getElementById('loginModal').classList.add('open');
+  setTimeout(()=>document.getElementById('loginEmail').focus(), 100);
+}
+function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
+function openLogoutModal() { document.getElementById('logoutModal').classList.add('open'); }
+function closeLogoutModal() { document.getElementById('logoutModal').classList.remove('open'); }
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  const err   = document.getElementById('loginErr');
+  if(email === VALID_EMAIL && pass === VALID_PASS) {
+    isLoggedIn = true;
+    err.classList.remove('show');
+    closeLogin();
+    applyLoginState();
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginPass').value = '';
+  } else {
+    err.classList.add('show');
+  }
+}
+function doLogout() {
+  isLoggedIn = false;
+  closeLogoutModal();
+  applyLoginState();
+  render();
+}
+function confirmLogout() { doLogout(); }
+function applyLoginState() {
+  const btn = document.getElementById('loginBtnEl');
+  const text = document.getElementById('loginBtnText');
+  const userSession = document.getElementById('userSession');
+  const navCardBtn = document.getElementById('navCardBtn');
+  const hint = document.getElementById('editHint');
+  const addWrap = document.getElementById('addCardWrap');
+  if(isLoggedIn) {
+    btn.classList.add('logged-in');
+    userSession.classList.add('show');
+    navCardBtn.classList.add('show');
+    text.textContent = 'Iniciar sesión';
+    hint.textContent = 'Sesión activa — puedes editar y agregar términos.';
+    addWrap.classList.add('show');
+  } else {
+    btn.classList.remove('logged-in');
+    userSession.classList.remove('show');
+    navCardBtn.classList.remove('show');
+    text.textContent = 'Iniciar sesión';
+    hint.textContent = 'Inicia sesión para habilitar la edición.';
+    addWrap.classList.remove('show');
+  }
+  render();
+}
+
+// ── GLOBAL LANG ────────────────────────────────────────────────
+function setGlobalLang(lang) {
+  globalLang = lang;
+  document.getElementById('gES').classList.toggle('on', lang==='es');
+  document.getElementById('gEN').classList.toggle('on', lang==='en');
+  DATA.forEach(t => { cardLang[t.id] = lang; });
+  document.querySelectorAll('.term-card').forEach(card => {
+    const id = parseInt(card.dataset.id);
+    applyLang(card, id, lang);
+  });
+  document.querySelectorAll('.lang-switch').forEach(sw => {
+    const id = parseInt(sw.closest('.term-card').dataset.id);
+    sw.querySelectorAll('button').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.lang === lang);
+    });
+  });
+}
+
+function applyLang(card, id, lang) {
+  const t = DATA.find(t => t.id === id);
+  if(!t) return;
+  const src = t[lang] || t['es'];
+  const name = card.querySelector('.term-name');
+  const def  = card.querySelector('.term-def');
+  const note = card.querySelector('.term-note');
+  if(name) name.textContent = src.n;
+  if(def)  def.textContent  = src.d;
+  if(note) note.textContent = src.x || '';
+  cardLang[id] = lang;
+}
+
+function switchCardLang(id) {
+  const cur  = cardLang[id] || globalLang;
+  const next = cur === 'es' ? 'en' : 'es';
+  cardLang[id] = next;
+  const card = document.getElementById('c'+id);
+  if(!card) return;
+  applyLang(card, id, next);
+  card.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.classList.toggle('on', btn.dataset.lang === next);
+  });
+}
+
+// ── EDIT ───────────────────────────────────────────────────────
+function toggleEdit(id) {
+  if(!isLoggedIn) return;
+  const card = document.getElementById('c'+id);
+  const fields = card.querySelectorAll('[contenteditable]');
+  const isEditing = fields[0].getAttribute('contenteditable') === 'true';
+  const btn = card.querySelector('.edit-btn');
+  if(isEditing) {
+    fields.forEach(f => f.setAttribute('contenteditable','false'));
+    card.classList.remove('editing');
+    btn.classList.remove('active');
+    btn.title = 'Editar';
+    const t = DATA.find(t => t.id === id);
+    const lang = cardLang[id] || globalLang;
+    if(t) {
+      t[lang].n = card.querySelector('.term-name').textContent.trim();
+      t[lang].d = card.querySelector('.term-def').textContent.trim();
+      const note = card.querySelector('.term-note');
+      if(note) t[lang].x = note.textContent.trim();
+      // also save extra subtitles/paragraphs if any
+    }
+    const now = new Date();
+    document.getElementById('s-edit').textContent =
+      String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  } else {
+    fields.forEach(f => f.setAttribute('contenteditable','true'));
+    card.classList.add('editing');
+    btn.classList.add('active');
+    btn.title = 'Guardar';
+    card.querySelector('.term-name').focus();
+  }
+}
+
+function addSubtitle(id) {
+  const card = document.getElementById('c'+id);
+  const content = card.querySelector('.card-content');
+  const el = document.createElement('div');
+  el.className = 'term-subtitle';
+  el.setAttribute('contenteditable','true');
+  el.setAttribute('spellcheck','false');
+  el.setAttribute('data-placeholder','Subtítulo...');
+  el.textContent = 'Nuevo subtítulo';
+  content.appendChild(el);
+  el.focus();
+  const sel = window.getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+function addParagraph(id) {
+  const card = document.getElementById('c'+id);
+  const content = card.querySelector('.card-content');
+  const el = document.createElement('div');
+  el.className = 'term-extra';
+  el.setAttribute('contenteditable','true');
+  el.setAttribute('spellcheck','false');
+  el.setAttribute('data-placeholder','Texto adicional...');
+  el.textContent = 'Texto adicional...';
+  content.appendChild(el);
+  el.focus();
+  const sel = window.getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+// ── NEW CARD ───────────────────────────────────────────────────
+function openNewCard() {
+  if(!isLoggedIn) return;
+  document.getElementById('newCardModal').classList.add('open');
+}
+function closeNewCard() { document.getElementById('newCardModal').classList.remove('open'); }
+function saveNewCard() {
+  if(!isLoggedIn) return;
+  const cat   = document.getElementById('nc-cat').value;
+  const nameEs= document.getElementById('nc-name-es').value.trim();
+  const defEs = document.getElementById('nc-def-es').value.trim();
+  const noteEs= document.getElementById('nc-note-es').value.trim();
+  const nameEn= document.getElementById('nc-name-en').value.trim();
+  const defEn = document.getElementById('nc-def-en').value.trim();
+  const noteEn= document.getElementById('nc-note-en').value.trim();
+  if(!nameEs || !defEs) { alert('El nombre y definición en español son obligatorios.'); return; }
+  DATA.push({
+    id: nextId++, c: cat, isNew: true,
+    es: {n: nameEs, d: defEs, x: noteEs},
+    en: {n: nameEn || nameEs, d: defEn || defEs, x: noteEn || noteEs},
+  });
+  closeNewCard();
+  // clear fields
+  ['nc-name-es','nc-def-es','nc-note-es','nc-name-en','nc-def-en','nc-note-en'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el.tagName==='TEXTAREA') el.value=''; else el.value='';
+  });
+  buildCats();
+  render();
+}
+
+// ── RENDER ─────────────────────────────────────────────────────
+function buildCats() {
+  const counts = {};
+  DATA.forEach(t => { counts[t.c] = (counts[t.c]||0)+1; });
+  const all = ["Todos",...Object.keys(CATS_META)];
+  document.getElementById('cats').innerHTML = all.map(c => {
+    const m = CATS_META[c];
+    const isAll = c === "Todos";
+    const active = activeTab === c;
+    const cnt = isAll ? DATA.length : (counts[c]||0);
+    return `<div class="cat-card${active?' active':''}" onclick="setTab('${c}')">
+      <div class="cat-icon" style="background:${isAll?'#EFF6FF':m.bg}">${isAll?'📋':m.icon}</div>
+      <div class="cat-name">${c}</div>
+      <div class="cat-count">${cnt} término${cnt!==1?'s':''}</div>
+    </div>`;
+  }).join('');
+}
+
+function setTab(t) { activeTab = t; buildCats(); render(); }
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const filtered = DATA.filter(t => {
+    const matchTab = activeTab === "Todos" || t.c === activeTab;
+    const esMatch = t.es.n.toLowerCase().includes(q) || t.es.d.toLowerCase().includes(q);
+    const enMatch = t.en && (t.en.n.toLowerCase().includes(q) || t.en.d.toLowerCase().includes(q));
+    return matchTab && (!q || esMatch || enMatch);
+  });
+
+  document.getElementById('count').textContent = `${filtered.length} término${filtered.length!==1?'s':''}`;
+  document.getElementById('s-total').textContent = filtered.length;
+
+  if(!filtered.length) {
+    document.getElementById('list').innerHTML = '<div class="empty">No se encontraron términos.</div>';
+    return;
+  }
+
+  const grouped = {};
+  filtered.forEach(t => { if(!grouped[t.c]) grouped[t.c]=[]; grouped[t.c].push(t); });
+  const cats = activeTab === "Todos" ? Object.keys(grouped) : [activeTab];
+  let html = '';
+
+  cats.forEach(cat => {
+    if(!grouped[cat]) return;
+    const m = CATS_META[cat];
+    if(activeTab === "Todos") {
+      html += `<div class="section-head">
+        <span class="section-dot" style="background:${m.color}"></span>
+        <span class="section-title">${SECTION_LABELS[cat]}</span>
+        <span class="section-line"></span>
+      </div>`;
+    }
+    grouped[cat].forEach(t => {
+      const lang = cardLang[t.id] || globalLang;
+      const src  = t[lang] || t['es'];
+      const editBtns = isLoggedIn ? `
+        <div class="lang-switch">
+          <button data-lang="es" class="${lang==='es'?'on':''}" onclick="switchCardLang(${t.id})">ES</button>
+          <button data-lang="en" class="${lang==='en'?'on':''}" onclick="switchCardLang(${t.id})">EN</button>
+        </div>
+        <button class="edit-btn" onclick="toggleEdit(${t.id})" title="Editar">
+          <svg width="12" height="12" viewBox="0 0 15 15" fill="none">
+            <path d="M11.854 1.146a.5.5 0 0 0-.707 0l-9.5 9.5A.5.5 0 0 0 1.5 11v2.5a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 .354-.146l9.5-9.5a.5.5 0 0 0 0-.707l-2.5-2.5ZM12 2.207l1.293 1.293L12 4.793 10.707 3.5 12 2.207ZM10 4.207l1.293 1.293-8.146 8.146H2v-1.147L10 4.207Z" fill="currentColor"/>
+          </svg>
+        </button>` : `
+        <div class="lang-switch">
+          <button data-lang="es" class="${lang==='es'?'on':''}" onclick="switchCardLang(${t.id})">ES</button>
+          <button data-lang="en" class="${lang==='en'?'on':''}" onclick="switchCardLang(${t.id})">EN</button>
+        </div>`;
+      html += `<div class="term-card" id="c${t.id}" data-id="${t.id}">
+        <div class="card-top">
+          <span class="badge ${m.bk}"><span class="badge-dot"></span>${t.c}</span>
+          ${t.isNew?'<span class="new-tag">NUEVO</span>':''}
+          <div class="card-top-right">${editBtns}</div>
+        </div>
+        <div class="card-content">
+          <div class="term-name" contenteditable="false" spellcheck="false">${src.n}</div>
+          <div class="term-def" contenteditable="false" spellcheck="false">${src.d}</div>
+          ${src.x?`<div class="term-note" contenteditable="false" spellcheck="false">${src.x}</div>`:''}
+        </div>
+        ${isLoggedIn?`<div class="add-field-bar">
+          <button class="add-field-btn" onclick="addSubtitle(${t.id})">+ Subtítulo</button>
+          <button class="add-field-btn" onclick="addParagraph(${t.id})">+ Párrafo</button>
+        </div>`:''}
+      </div>`;
+    });
+  });
+
+  document.getElementById('list').innerHTML = html;
+}
+
+buildCats();
+render();
+</script>
+</body>
+</html>
